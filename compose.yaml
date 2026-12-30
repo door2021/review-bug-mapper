@@ -1,0 +1,53 @@
+# Local infrastructure. Django and Celery run on your machine (easier to debug);
+# Docker runs only the services they depend on.
+#
+#   docker compose up -d      start everything in the background
+#   docker compose ps         check health
+#   docker compose down       stop (data is kept in named volumes)
+#   docker compose down -v    stop and delete all data
+
+name: review-to-bug-mapper
+
+services:
+  db:
+    # PostgreSQL 17 with the pgvector extension preinstalled (needed from step 2).
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: rbm
+      POSTGRES_USER: rbm
+      POSTGRES_PASSWORD: rbm  # local only; production uses a secret
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rbm -d rbm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    # Message broker for Celery.
+    image: redis:8-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  lgtm:
+    # OpenTelemetry backend for development: Collector + Tempo (traces),
+    # Prometheus (metrics), Loki (logs) and Grafana. Not for production.
+    image: grafana/otel-lgtm:latest
+    ports:
+      - "3000:3000"  # Grafana UI, sign in with admin / admin
+      - "4317:4317"  # OTLP over gRPC
+      - "4318:4318"  # OTLP over HTTP (what our app uses)
+    volumes:
+      - lgtm-data:/data
+
+volumes:
+  db-data:
+  lgtm-data:

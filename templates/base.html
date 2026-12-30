@@ -1,0 +1,36 @@
+{% load tailwind_cli %}<!doctype html>
+<html lang="en" class="h-full bg-slate-50">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Review-to-Bug Mapper{% endblock %}</title>
+    {% tailwind_css %}
+  </head>
+  <body class="h-full text-slate-900 antialiased">
+    <header class="border-b border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+        <a href="{% url 'core:home' %}" class="text-lg font-semibold tracking-tight">
+          Review-to-Bug Mapper
+        </a>
+        <nav class="flex gap-4 text-sm text-slate-600">
+          <a href="{% url 'core:health-ready' %}" class="hover:text-slate-900">Health</a>
+          <a href="{% url 'admin:index' %}" class="hover:text-slate-900">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    {% if messages %}
+      <div class="mx-auto max-w-5xl px-4 pt-6">
+        {% for message in messages %}
+          <p class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            {{ message }}
+          </p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <main class="mx-auto max-w-5xl px-4 py-10">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

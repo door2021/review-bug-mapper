@@ -1,0 +1,97 @@
+# Project metadata, dependencies and tool configuration in one file (PEP 621).
+# uv reads this file: `uv sync` creates .venv and installs everything listed here.
+
+[project]
+name = "review-to-bug-mapper"
+version = "0.1.0"
+description = "Turns app store reviews into prioritised, reproducible bug reports."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    # Web framework. 6.1 now; move to 6.2 LTS when it ships (April 2027).
+    "django>=6.1,<6.2",
+    # Reads settings from environment variables and the .env file.
+    "django-environ>=0.14",
+    # PostgreSQL driver (version 3). The binary extra ships a compiled libpq.
+    "psycopg[binary]>=3.3",
+    # Background job queue; the redis extra installs the Redis transport.
+    "celery[redis]>=5.7",
+    # Tailwind CSS through the standalone CLI: no Node.js needed.
+    "django-tailwind-cli>=4.13",
+    # OpenTelemetry: API + SDK, the OTLP/HTTP exporter, and auto-instrumentation
+    # for the libraries we use (Django, psycopg, Redis, Celery).
+    "opentelemetry-api>=1.46",
+    "opentelemetry-sdk>=1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.46",
+    "opentelemetry-instrumentation-django>=0.67b2",
+    "opentelemetry-instrumentation-psycopg>=0.67b2",
+    "opentelemetry-instrumentation-redis>=0.67b2",
+    "opentelemetry-instrumentation-celery>=0.67b2",
+    # Ships the handler that turns Python log records into OpenTelemetry logs.
+    "opentelemetry-instrumentation-logging>=0.67b2",
+]
+
+[dependency-groups]
+# Installed by `uv sync` for development, never in production images.
+dev = [
+    "pytest>=9.2",
+    "pytest-django>=4.14",
+    "ruff>=0.17",
+    "mypy>=2.5",
+    "django-stubs[compatible-mypy]>=6.1",
+    "celery-types>=0.23",
+]
+
+# ---------------------------------------------------------------- Ruff (lint + format)
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle errors and warnings
+    "F",       # pyflakes: unused imports, undefined names
+    "I",       # import sorting
+    "N",       # naming conventions
+    "UP",      # use modern Python syntax
+    "B",       # bugbear: likely bugs
+    "S",       # bandit: security problems
+    "DJ",      # Django-specific rules
+    "SIM",     # simpler equivalent code
+    "C4",      # better comprehensions
+    "PT",      # pytest style
+    "RUF",     # Ruff's own rules
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests use bare `assert`, which bandit (S101) would flag.
+"**/tests/**" = ["S101"]
+# Settings modules layer on each other with `from .base import *`.
+"config/settings/*" = ["F403", "F405", "E402"]
+
+# ---------------------------------------------------------------- mypy (type checking)
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["mypy_django_plugin.main"]
+exclude = ["migrations/"]
+
+[[tool.mypy.overrides]]
+# These packages ship no type information.
+module = ["environ.*", "django_tailwind_cli.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Test functions take pytest fixtures; requiring annotations there adds noise.
+module = ["*.tests.*"]
+disallow_untyped_defs = false
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["apps"]
+addopts = "-ra --strict-markers"

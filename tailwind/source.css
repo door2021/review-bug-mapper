@@ -1,0 +1,7 @@
+/* Tailwind CSS entry file. `manage.py tailwind build` compiles it to assets/css/app.css.
+   We write utility classes in templates; custom CSS goes here only when no utility fits. */
+@import "tailwindcss";
+
+/* Folders Tailwind scans for class names, relative to this file. */
+@source "../templates";
+@source "../apps";
