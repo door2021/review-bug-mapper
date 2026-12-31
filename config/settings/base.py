@@ -32,8 +32,14 @@ INSTALLED_APPS = [
     # Third-party apps
     "django_tailwind_cli",
     # Our apps
+    "apps.accounts",
+    "apps.workspaces",
+    "apps.catalog",
+    "apps.reviews",
     "apps.core",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

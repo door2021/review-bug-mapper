@@ -66,7 +66,11 @@ select = [
 
 [tool.ruff.lint.per-file-ignores]
 # Tests use bare `assert`, which bandit (S101) would flag.
-"**/tests/**" = ["S101"]
+# S106: hardcoded passwords are fine in tests.
+"**/tests/**" = ["S101", "S106"]
+# Django admin and model Meta classes require mutable defaults (RUF012).
+"**/admin.py" = ["RUF012"]
+"**/models.py" = ["RUF012"]
 # Settings modules layer on each other with `from .base import *`.
 "config/settings/*" = ["F403", "F405", "E402"]
 
