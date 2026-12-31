@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Create Workspace - Review-to-Bug Mapper{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-md">
+  <h1 class="text-2xl font-bold text-slate-900">Create a workspace</h1>
+  <p class="mt-2 text-sm text-slate-600">
+    A workspace organizes your apps and reviews.
+  </p>
+
+  <form method="post" class="mt-8 space-y-6">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {% for error in form.non_field_errors %}
+          {{ error }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div>
+      <label for="id_name" class="block text-sm font-medium text-slate-700">
+        Workspace name
+      </label>
+      <div class="mt-1">
+        {{ form.name }}
+      </div>
+      {% if form.name.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.name.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label for="id_slug" class="block text-sm font-medium text-slate-700">
+        URL slug
+      </label>
+      <div class="mt-1">
+        {{ form.slug }}
+      </div>
+      {% if form.slug.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.slug.errors.0 }}</p>
+      {% endif %}
+      <p class="mt-1 text-sm text-slate-500">{{ form.slug.help_text }}</p>
+    </div>
+
+    <button type="submit"
+            class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+      Create workspace
+    </button>
+  </form>
+</div>
+{% endblock %}

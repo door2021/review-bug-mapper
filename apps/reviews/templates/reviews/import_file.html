@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}File Import - Review-to-Bug Mapper{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <div class="flex items-center justify-between">
+    <h1 class="text-2xl font-bold text-slate-900">Upload file</h1>
+    <a href="{% url 'reviews:import-paste' %}" class="text-sm text-indigo-600 hover:text-indigo-500">
+      Paste text instead
+    </a>
+  </div>
+  <p class="mt-2 text-sm text-slate-600">
+    Upload a CSV or XLSX file with a <code class="rounded bg-slate-100 px-1 py-0.5">review_text</code> column.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" class="mt-8 space-y-6">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {% for error in form.non_field_errors %}
+          {{ error }}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div>
+      <label for="id_app" class="block text-sm font-medium text-slate-700">
+        App
+      </label>
+      <div class="mt-1">
+        {{ form.app }}
+      </div>
+      {% if form.app.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.app.errors.0 }}</p>
+      {% endif %}
+    </div>
+
+    <div>
+      <label for="id_file" class="block text-sm font-medium text-slate-700">
+        File
+      </label>
+      <div class="mt-1">
+        {{ form.file }}
+      </div>
+      {% if form.file.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ form.file.errors.0 }}</p>
+      {% endif %}
+      <p class="mt-1 text-sm text-slate-500">{{ form.file.help_text }}</p>
+    </div>
+
+    <div class="flex gap-4">
+      <button type="submit"
+              class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+        Upload and import
+      </button>
+      <a href="{% url 'reviews:batch-list' %}"
+         class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}
