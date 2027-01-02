@@ -1,0 +1,215 @@
+review_text,label
+"App crashes every time I open it",bug
+"Keeps crashing on startup since the last update",bug
+"Force close when trying to login",bug
+"App freezes and becomes unresponsive",bug
+"Crashes immediately after splash screen",bug
+"Getting constant crashes on Android 14",bug
+"App closes itself randomly while using",bug
+"Fatal error when uploading photos",bug
+"Crash when switching between tabs",bug
+"App dies when I try to save settings",bug
+"Login button does not work at all",bug
+"Cannot submit the form, button unresponsive",bug
+"Search function returns no results even for existing items",bug
+"Push notifications not working anymore",bug
+"Notifications stopped after the update",bug
+"Sound not playing on video calls",bug
+"Camera not working in the app",bug
+"GPS location always shows wrong position",bug
+"Sync fails every time with error code 500",bug
+"Cannot connect to server, always timeout",bug
+"Payment processing fails at checkout",bug
+"Order gets stuck at processing",bug
+"App shows blank white screen",bug
+"Images not loading, just shows placeholder",bug
+"Dark mode not working properly, text invisible",bug
+"Keyboard covers input field, cannot see what I type",bug
+"Back button closes app instead of going back",bug
+"App drains battery extremely fast",bug
+"Uses too much mobile data in background",bug
+"Memory leak, app uses 2GB RAM",bug
+"Very slow loading, takes 30 seconds",bug
+"Performance is terrible, constant lag",bug
+"App hangs when scrolling through feed",bug
+"Extremely sluggish after using for 5 minutes",bug
+"Takes forever to open, needs optimization",bug
+"Data loss after app update, all my saved items gone",bug
+"My account was logged out and lost all settings",bug
+"Progress not saved between sessions",bug
+"Uploaded files disappear after closing app",bug
+"History cleared itself randomly",bug
+"Error message pops up but no explanation",bug
+"Getting 404 error on profile page",bug
+"Authentication failed error keeps appearing",bug
+"Cannot reset password, link expired immediately",bug
+"Two-factor authentication code not accepted",bug
+"App stuck in offline mode",bug
+"Cannot download attachments, always fails",bug
+"Export to PDF not working",bug
+"Print function produces blank pages",bug
+"Share button does nothing when clicked",bug
+"Please add dark mode to the app",feature_request
+"Would love to see a dark theme option",feature_request
+"Can you add night mode? My eyes hurt",feature_request
+"Dark mode would be amazing for night use",feature_request
+"Need dark theme please!",feature_request
+"Add widget support for home screen",feature_request
+"Please make a widget for quick access",feature_request
+"Would be great to have widgets",feature_request
+"Home screen widget would be useful",feature_request
+"Can you add biometric login?",feature_request
+"Please add fingerprint authentication",feature_request
+"Face ID support would be nice",feature_request
+"Add Touch ID for faster login",feature_request
+"Need offline mode for when no internet",feature_request
+"Please add offline functionality",feature_request
+"Would love to use app without wifi",feature_request
+"Offline support is much needed",feature_request
+"Add export to Excel feature",feature_request
+"Please let us export data to CSV",feature_request
+"Need data export functionality",feature_request
+"Would like to download my data",feature_request
+"Can you add multiple language support?",feature_request
+"Please add Spanish language",feature_request
+"Need Hindi language option",feature_request
+"Add more languages please",feature_request
+"Would be nice to have calendar integration",feature_request
+"Please sync with Google Calendar",feature_request
+"Add Apple Calendar support",feature_request
+"Calendar integration needed",feature_request
+"Add voice input feature",feature_request
+"Please support voice commands",feature_request
+"Would love speech to text",feature_request
+"Voice control would be helpful",feature_request
+"Please add cloud backup",feature_request
+"Need automatic backup feature",feature_request
+"Add sync across devices",feature_request
+"Cross-device sync would be great",feature_request
+"Can you add custom themes?",feature_request
+"More color options please",feature_request
+"Let users customize appearance",feature_request
+"Add theme customization",feature_request
+"Please add sorting options",feature_request
+"Need better filtering features",feature_request
+"Add search filters please",feature_request
+"More sorting choices needed",feature_request
+"Would like folder organization",feature_request
+"Add categories for better organization",feature_request
+"Please add tags feature",feature_request
+"Need labeling system",feature_request
+"Best app ever! Love it!",praise
+"Amazing app, works perfectly",praise
+"Excellent! Exactly what I needed",praise
+"5 stars, absolutely fantastic",praise
+"Great app, highly recommend",praise
+"Love this app so much",praise
+"Perfect app, no complaints",praise
+"Wonderful experience using this",praise
+"Awesome app, keep up the good work",praise
+"This app is incredible!",praise
+"Superb! Best in its category",praise
+"Outstanding app, very impressed",praise
+"Brilliant! Works like a charm",praise
+"Fantastic app, very useful",praise
+"Amazing quality, love everything about it",praise
+"This is the best app I have ever used",praise
+"Absolutely love it! Perfect!",praise
+"Great job developers! Amazing app",praise
+"Five stars well deserved",praise
+"Couldn't be happier with this app",praise
+"So good! Use it every day",praise
+"My favorite app by far",praise
+"Incredible app, thank you!",praise
+"Just what I was looking for",praise
+"Extremely satisfied with this app",praise
+"Works great! No issues at all",praise
+"Very happy with my purchase",praise
+"Smooth and reliable, love it",praise
+"Beautiful design and works perfectly",praise
+"Top notch app, highly satisfied",praise
+"asdfghjkl",spam
+"qwerty12345",spam
+"test test test",spam
+"aaaaaaaaaaaa",spam
+"!!!!!!!!!!!!",spam
+"...............",spam
+"random typing here",spam
+"just testing ignore",spam
+"delete this review",spam
+"placeholder text",spam
+"Lorem ipsum dolor",spam
+"Check out my website www dot spam dot com",spam
+"Buy cheap products at spam link",spam
+"Make money fast click here",spam
+"Free gift cards at this link",spam
+"Download free movies here",spam
+"Cheap followers and likes",spam
+"Best deals click now",spam
+"Hot singles in your area",spam
+"You won a prize claim now",spam
+"Cryptocurrency investment opportunity",spam
+"Work from home earn thousands",spam
+"Free trial click link in bio",spam
+"Limited time offer act now",spam
+"One simple trick doctors hate",spam
+"first",spam
+"second",spam
+"hi",spam
+"hello",spam
+"ok",spam
+"yes",spam
+"no",spam
+"nice",spam
+"good",spam
+"bad",spam
+"App",spam
+"The app",spam
+"It",spam
+"This",spam
+"What",spam
+"haha",spam
+"lol",spam
+"idk",spam
+"meh",spam
+"k",spam
+"Its okay I guess",vague
+"Not bad not great",vague
+"Could be better",vague
+"Needs improvement",vague
+"Has potential",vague
+"Average app",vague
+"Its alright",vague
+"Decent enough",vague
+"Nothing special",vague
+"Just okay",vague
+"Its fine",vague
+"Meh, its whatever",vague
+"Somewhat useful",vague
+"Does what it says",vague
+"Works I suppose",vague
+"Not impressed but not terrible",vague
+"Could use some work",vague
+"Has issues but okay",vague
+"Mixed feelings about this",vague
+"Not sure how I feel",vague
+"Some things work some dont",vague
+"Hit or miss",vague
+"Sometimes good sometimes bad",vague
+"Inconsistent experience",vague
+"Depends on the day",vague
+"Used to be better",vague
+"Not as good as before",vague
+"Changed something I think",vague
+"Different now",vague
+"Updated and its different",vague
+"Rating because I have to",vague
+"Giving stars for download",vague
+"Required review",vague
+"Forced to rate",vague
+"Just rating to unlock",vague
+"Have not used much yet",vague
+"Too early to tell",vague
+"Just downloaded",vague
+"Will update review later",vague
+"Still figuring it out",vague
