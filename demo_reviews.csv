@@ -1,0 +1,31 @@
+review_text,rating,app_version,device
+"App crashes every time I try to login. Completely unusable!",1,2.4.1,Pixel 7
+"Login crash on startup. Please fix ASAP.",1,2.4.1,Samsung S23
+"Cannot login - app closes immediately",1,2.4.0,Pixel 6
+"Keeps crashing when I enter my password",1,2.4.1,OnePlus 11
+"App force closes at login screen",2,2.4.1,Samsung S22
+"Login page crashes the whole app",1,2.4.1,Pixel 8
+"Unable to sign in, crashes instantly",1,2.4.0,Xiaomi 13
+"The app is so slow! Takes 30 seconds to load anything",2,2.4.1,Samsung A54
+"Everything loads super slowly. Very frustrating",2,2.4.1,Pixel 7a
+"Performance is terrible. Pages take forever",2,2.4.0,Moto G
+"App is laggy and slow to respond",2,2.4.1,Samsung S21
+"Loading times are unbearable. Please optimize!",1,2.4.1,Pixel 6a
+"Very slow app. Needs performance improvements",2,2.4.1,OnePlus 10
+"Push notifications stopped working after last update",3,2.4.1,Pixel 7
+"I don't receive any notifications anymore",2,2.4.1,Samsung S23
+"Notifications broken since update 2.4",2,2.4.0,Pixel 5
+"No push notifications coming through",2,2.4.1,Samsung S22
+"Notification feature is completely broken",1,2.4.1,OnePlus 9
+"Please add dark mode! My eyes hurt at night",3,2.4.1,Pixel 8
+"Would love a dark theme option",4,2.4.1,Samsung S23
+"Dark mode please! It's 2024!",3,2.4.0,iPhone 15
+"Add night mode feature",3,2.4.1,Pixel 7
+"Great app! Love using it every day",5,2.4.1,Samsung S23
+"Best app in its category. Highly recommend!",5,2.4.1,Pixel 8
+"Amazing experience, works perfectly",5,2.4.0,OnePlus 11
+"Awesome app, exactly what I needed",5,2.4.1,iPhone 14
+"asdfghjkl",1,2.4.1,Unknown
+"!!!!!",1,2.4.0,Unknown
+"test review please ignore",1,2.4.1,Unknown
+"👍👍👍",5,2.4.1,Pixel 7
